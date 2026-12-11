@@ -13,6 +13,19 @@ export interface ProjectSummary {
 
 export const FEATURED_PROJECTS: ProjectSummary[] = [
   {
+    id: "alpha",
+    title: "The Alpha",
+    description:
+      "All-in-one personal workspace & portfolio tracker combining Portdex market analytics, Tasks, Kanban, Telegram Bot, and MCP Server.",
+    githubRepo: "zerochirou/alpha",
+    stars: 142648,
+    logoUrl: "/assets/icons/alpha.png",
+    isOngoing: true,
+    height: 100,
+    width: 100,
+    badge: "Workspace / Finance",
+  },
+  {
     id: "codegen",
     title: "Codegen",
     description:

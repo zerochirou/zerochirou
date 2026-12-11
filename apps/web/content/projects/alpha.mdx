@@ -1,0 +1,104 @@
+---
+title: "The Alpha"
+description: "All-in-one personal workspace & portfolio tracker combining Portdex market analytics, Tasks, Kanban, Telegram Bot, Calendar/Sheets sync, and MCP Server."
+date: "2026-12-11"
+logoUrl: "/assets/icons/alpha.png"
+height: 100
+width: 100
+techStack:
+  [
+    "React 19",
+    "TanStack Router",
+    "Tailwind CSS v4",
+    "Hono",
+    "Better Auth",
+    "Drizzle ORM",
+    "Cloudflare D1",
+    "Cloudflare Workers",
+    "ECharts",
+    "MCP",
+  ]
+---
+
+## Overview
+
+[The Alpha](https://alpha.zerochirou.com) adalah platform workspace pribadi dan pelacak portofolio terpadu yang menggabungkan **Portdex** (analitik pasar & manajemen aset), **Tasks**, **Kanban Board**, **Bot Telegram**, integrasi **Google/Apple Calendar & Google Sheets**, serta **MCP Server** dalam satu antarmuka edge berkinerja tinggi.
+
+Repositori resmi: [github.com/zerochirou/alpha](https://github.com/zerochirou/alpha)  
+Live App: [alpha.zerochirou.com](https://alpha.zerochirou.com)
+
+![The Alpha Landing Page](/assets/images/alpha/landing.png)
+
+---
+
+## Fitur Utama
+
+### 1. Portdex — Portfolio & Market Analytics
+- **Portfolio Overview:** Ringkasan Total Balance, Unrealized PnL, 24h Change, dan Active Alerts secara real-time.
+- **Performance & Market Explorer:** Grafik interaktif berbasis ECharts dengan rentang waktu `1H`, `24H`, `7D`, hingga `30D`, serta perbandingan multi-aset (Crypto, Stocks, Forex).
+- **Market Chart & Order Book:** Grafik harga detail, Watchlist, Order Book snapshot (`BTCUSDT`), serta perbandingan aset dan sentimen berita.
+- **Asset Allocation, Net Worth, Income & Heatmap:** Pemantauan alokasi aset, kekayaan bersih, pemasukan, dan peta panas pasar.
+
+![Portdex Overview](/assets/images/alpha/portdex-overview.png)
+
+![Market Chart & Order Book](/assets/images/alpha/market-chart.png)
+
+### 2. Tasks & Kanban Board
+- **Tasks Management:** Daftar tugas terstruktur dengan prioritas, filter jadwal (`All Tasks`, `Starred`, `Scheduled`), subtugas, dan pengingat tenggat waktu (*deadline*).
+- **Kanban Board Terintegrasi:** Papan Kanban (`To Do`, `In Progress`, `Review`, `Done`) yang tersinkronisasi langsung dengan daftar tugas dan notifikasi Telegram.
+
+![Tasks Overview](/assets/images/alpha/tasks.png)
+
+![Kanban Board](/assets/images/alpha/kanban.png)
+
+### 3. Connections & Integrations
+- **Telegram Bot:** Bot publik tunggal untuk verifikasi akun, pengingat tenggat waktu otomatis via Cloudflare Cron Trigger (`*/5 * * * *`), dan perintah interaktif (`/upcoming`, `/today`, `/kanban`, `/add`, `/done`).
+- **Calendar & Sheets Sync:** Sinkronisasi tenggat waktu tugas dengan **Google Calendar** dan **Apple Calendar** (iCal feed), serta sinkronisasi data portofolio dan transaksi ke **Google Sheets**.
+- **MCP Server:** Dukungan Model Context Protocol (`scripts/mcp-stdio.mjs`) untuk menghubungkan workspace Alpha langsung ke AI agent.
+
+![Connections & Integrations](/assets/images/alpha/connections.png)
+
+---
+
+## Arsitektur & Tech Stack
+
+| Komponen | Teknologi | Peran / Deskripsi |
+| :--- | :--- | :--- |
+| **Frontend** | React 19, Vite, TanStack Router | Routing type-safe dan antarmuka responsif |
+| **UI & Styling** | Tailwind CSS v4, Base UI, Radix UI, ECharts | Sistem desain gelap modern dan visualisasi data |
+| **Backend / Edge** | Cloudflare Workers + Hono | API edge latensi rendah dan cron scheduler |
+| **Authentication** | Better Auth | Autentikasi Email/Password & Google OAuth |
+| **Database & ORM** | Cloudflare D1 (SQLite) + Drizzle ORM | Penyimpanan serverless di edge dengan skema type-safe |
+| **Testing** | Vitest | Pengujian unit dan integrasi |
+
+---
+
+## Cara Menjalankan Proyek (Local Setup)
+
+### 1. Kloning Repositori
+
+```bash
+git clone https://github.com/zerochirou/alpha.git
+cd alpha
+```
+
+### 2. Pasang Dependensi
+
+```bash
+pnpm install
+```
+
+### 3. Konfigurasi Environment Variables
+
+Salin berkas contoh environment dan isi variabel yang diperlukan (`BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`, dll.):
+
+```bash
+cp .dev.vars.example .dev.vars
+```
+
+### 4. Migrasi Database & Jalankan Server
+
+```bash
+pnpm db:migrate:local
+pnpm dev
+```
